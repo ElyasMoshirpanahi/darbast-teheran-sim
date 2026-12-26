@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Repo map and glossary</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><main>
+<nav>Reference · <a href="../lessons/0001-run-it-and-rename-a-street.html">Lesson 1</a></nav>
+<h1>Repo map and glossary</h1>
+<h2>Run</h2>
+<pre><code>python serve.py</code></pre><p>Then open <code>http://127.0.0.1:8000/</code>. After an edit, press <kbd>Ctrl</kbd>+<kbd>F5</kbd>.</p>
+<h2>Start-up order</h2>
+<ol><li><code>index.html</code> shows the logo and loads two scripts.</li><li><code>files.js</code> downloads and unpacks assets.</li><li><code>game.js</code> makes the plan, turns it into 3D geometry, adds models and light, then starts the game loop.</li></ol>
+<h2>Files</h2>
+<table><tr><th>Path</th><th>Contents</th></tr>
+<tr><td><code>game.js</code></td><td>All the code: 95 modules joined into one file</td></tr>
+<tr><td><code>models/</code></td><td>Compressed 3D models of cars, people and props, plus terrain</td></tr>
+<tr><td><code>art/</code></td><td>Signs, murals, shop interiors, tiles</td></tr>
+<tr><td><code>light/</code></td><td>Baked light for this exact layout</td></tr>
+<tr><td><code>world/koh.json</code></td><td>Mountain roads and landmarks</td></tr>
+<tr><td><code>characters/</code>, <code>vehicles/</code></td><td>Textures for people and cars</td></tr>
+<tr><td><code>audio/</code></td><td>Sound effects, ambience, music</td></tr></table>
+<h2>Modules worth finding</h2>
+<p>Search <code>game.js</code> for the path, for example <code>// world/plan.js</code>.</p>
+<table><tr><th>Module</th><th>Job</th></tr>
+<tr><td><code>world/plan.js</code></td><td>Streets, heights, districts, building recipes</td></tr>
+<tr><td><code>world/places.js</code></td><td>Hospital, police station, bank, shops</td></tr>
+<tr><td><code>world/azadi.js</code></td><td>Azadi Square</td></tr>
+<tr><td><code>world/build.js</code></td><td>Turns the plan into geometry</td></tr>
+<tr><td><code>scene.js</code></td><td>Assembles the whole city</td></tr>
+<tr><td><code>game/vehicle.js</code>, <code>game/traffic.js</code></td><td>Driving and other cars</td></tr>
+<tr><td><code>game/fares.js</code></td><td>Taxi passengers</td></tr>
+<tr><td><code>game/missions.js</code>, <code>missions2.js</code>, <code>missions3.js</code></td><td>Story</td></tr>
+<tr><td><code>ui/map.js</code></td><td>Map and neighbourhood names</td></tr></table>
+<h2>Street fields</h2>
+<table><tr><th>Field</th><th>Meaning</th></tr><tr><td><code>x</code> or <code>z</code></td><td>Position in metres. x grows east, z grows south</td></tr><tr><td><code>hw</code></td><td>Half the road's width</td></tr><tr><td><code>cls</code></td><td>Road type, which sets lanes and speed</td></tr><tr><td><code>walk</code></td><td>Pavement width</td></tr><tr><td><code>y</code></td><td>Height of an east–west street</td></tr><tr><td><code>joob</code></td><td>Has a roadside water channel</td></tr><tr><td><code>fa</code>, <code>en</code></td><td>Persian and English names</td></tr></table>
+<h2>JavaScript for Python readers</h2>
+<table><tr><th>JavaScript</th><th>Python</th></tr><tr><td><code>const a = 5;</code></td><td><code>a = 5</code></td></tr><tr><td><code>{ id: 'x', hw: 8 }</code></td><td><code>{"id": "x", "hw": 8}</code></td></tr><tr><td><code>z =&gt; z + 1</code></td><td><code>lambda z: z + 1</code></td></tr><tr><td><code>EW.map(e =&gt; e.y)</code></td><td><code>[e["y"] for e in EW]</code></td></tr><tr><td><code>a ? b : c</code></td><td><code>b if a else c</code></td></tr><tr><td><code>// note</code></td><td><code># note</code></td></tr></table>
+<h2>Glossary</h2>
+<table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Plan</td><td>The data that describes the city's layout</td></tr>
+<tr><td>Engine</td><td>Code that draws and runs any plan</td></tr>
+<tr><td>Asset</td><td>A file the code loads, such as a model or picture</td></tr>
+<tr><td>Module</td><td>One original source file inside <code>game.js</code></td></tr>
+<tr><td>Procedural generation</td><td>Making content, such as buildings, from rules</td></tr>
+<tr><td>Seed</td><td>A starting number that makes “random” results repeat</td></tr>
+<tr><td>Baked light</td><td>Lighting calculated earlier and saved to files</td></tr>
+<tr><td>WebGL2</td><td>The browser's way to use the graphics card</td></tr></table>
+<h2>Before you publish a version</h2>
+<ul><li>Get the original author's permission to reuse the game's code and art. The export includes no licence for them.</li><li>Keep the car model credits. They are by Sketchfab authors, many under CC BY 4.0.</li><li><a href="https://www.openstreetmap.org/copyright">Credit OpenStreetMap</a> if you use its data.</li></ul>
+</main></body></html>

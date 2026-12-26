@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 1: Run it and rename a street</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><main>
+<nav>Lesson 1 · <a href="../reference/repo-map.html">Repo map and glossary</a></nav>
+<h1>Run it and rename a street</h1>
+<p class="lead">By the end, your copy of Tehran will have a Sanandaj Street, and you will know which part of this game is the city.</p>
+
+<h2>1. Run it</h2>
+<p>Open a terminal in the <code>Darbast</code> folder and start the small Python web server:</p>
+<pre><code>python serve.py</code></pre>
+<p>Open <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a> in Chrome or Edge. The first load can take a minute. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal when you want to stop the server.</p>
+<p>Double-clicking <code>index.html</code> does not work. The game loads its models and pictures with <code>fetch()</code>, and browsers <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server">restrict that for pages opened straight from disk</a>. <code>serve.py</code> uses Python's <a href="https://docs.python.org/3/library/http.server.html">built-in web server</a>, is reachable only from your computer, and makes the browser check for your latest edits.</p>
+<table><tr><th>Key</th><th>Action</th></tr><tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Walk or drive</td></tr><tr><td><kbd>F</kbd></td><td>Get into a car</td></tr><tr><td><kbd>M</kbd></td><td>Open the map</td></tr><tr><td>Hold <kbd>Enter</kbd></td><td>Skip a scene</td></tr></table>
+
+<h2>2. See the three parts</h2>
+<p>The game has no Unity or Unreal underneath. It is JavaScript that talks to the graphics card through <a href="https://webgl2fundamentals.org/webgl/lessons/webgl-fundamentals.html">WebGL2</a>. For our purposes it has three parts:</p>
+<table>
+<tr><th>Part</th><th>Where</th><th>For a new city</th></tr>
+<tr><td><b>Plan</b>: streets, heights, districts</td><td><code>world/plan.js</code>, inside <code>game.js</code></td><td>Replace</td></tr>
+<tr><td><b>Engine</b>: drawing, driving, traffic</td><td>The rest of <code>game.js</code></td><td>Mostly reuse</td></tr>
+<tr><td><b>Assets</b>: models, signs, sound, light</td><td><code>models/</code>, <code>art/</code>, <code>audio/</code>, <code>light/</code></td><td>Replace some</td></tr>
+</table>
+<p>This Tehran is not a real map. The author chose 8 north–south and 8 east–west streets, and code fills in the buildings between them.</p>
+
+<h2>3. Rename a street</h2>
+<p>Open <code>game.js</code> in your editor and search for <code>id: 'chenar'</code>. You will find this, slightly shortened here:</p>
+<pre><code>{ id: 'chenar', x: -50, hw: 7.5, from: -440, to: 300, fa: 'خیابان ولیعصر' }</code></pre>
+<p>Read it as a Python dictionary whose keys don't need quotes. <code>x</code> is the position in metres, <code>hw</code> is half the road's width, and <code>fa</code> is the Persian name.</p>
+<ol><li>Change only the <code>fa</code> text to <code>'خیابان سنندج'</code>. Keep the quotes and comma.</li><li>Save, then press <kbd>Ctrl</kbd>+<kbd>F5</kbd> in the browser.</li><li>Start a new game, skip the opening scene, and press <kbd>M</kbd>. Look along the central north–south street.</li></ol>
+<details class="reveal"><summary>Check your result</summary><figure><img src="../assets/map-renamed.jpg" alt="In-game map with the central vertical street labelled Sanandaj in Persian"><figcaption>The central vertical street now reads سنندج.</figcaption></figure><p>If the old name is still there, check that you saved the file and started the game with <code>python serve.py</code>, then press <kbd>Ctrl</kbd>+<kbd>F5</kbd>. Signs standing in the street won't show the new name. Their text is painted into a picture, <code>art/signs.webp</code>.</p></details>
+
+<h2>4. Predict, then look</h2>
+<p>A name is easy to change. Suppose you moved Hafez Street 20 metres east by changing <code>x: 75</code> to <code>x: 95</code>. What would happen to the buildings, and to the road? Decide before you open this.</p>
+<details class="reveal"><summary>Show what happened when I tried it on a copy</summary>
+<figure><img src="../assets/street-original.jpg" alt="Hafez Street with a normally lit grey road"><figcaption>Original position.</figcaption></figure>
+<figure><img src="../assets/street-moved.jpg" alt="The moved street, with buildings in place but a black road"><figcaption>Moved 20 metres. The buildings followed, but the road is black.</figcaption></figure>
+<p>The buildings are generated from the plan each time the game loads. The soft light was calculated earlier and saved in <code>light/</code> for the original layout. This is called <b>baked light</b>. The author's baking tool is not in your export, so a new city needs its own answer for light.</p></details>
+
+<h2>5. Recall</h2>
+<p>Answer without scrolling up.</p>
+<div class="quiz">
+<fieldset data-answer="1" data-why="A small local server avoids the restriction."><legend>Why does the game need a server?</legend><button>Python compiles the JavaScript</button><button>Browsers block file fetches</button><button>Missions need online players</button></fieldset>
+<fieldset data-answer="2" data-why="Everything else about the layout grows from that list."><legend>Where is the street list?</legend><button>art/signs.json beside signs.webp</button><button>render/far.js inside game.js</button><button>world/plan.js inside game.js</button></fieldset>
+<fieldset data-answer="0" data-why="The light was saved for the old layout."><legend>Why did the moved road turn black?</legend><button>Its precomputed light stayed behind</button><button>Its asphalt texture failed loading</button><button>Its street lamps lost power</button></fieldset>
+</div>
+
+<h2>6. Use it when vibe coding</h2>
+<p>Simon Willison describes vibe coding as <a href="https://simonwillison.net/2025/Mar/19/vibe-coding/">building software with an LLM without reviewing the code it writes</a>. That suits quick experiments. You just saw its limit: “move this street” sounds small, but it breaks something in another folder. Knowing the parts lets you write a better request:</p>
+<pre><code>In game.js, find world/plan.js.
+Change only the NS and EW street lists.
+Before editing, tell me what else depends on them,
+including baked light, signs and mission locations.
+Then run the game and show me a screenshot.</code></pre>
+<p>It names the place, limits the change, asks about side effects and demands proof.</p>
+
+<h2>Read next</h2>
+<p>MDN's short guide to <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server">local testing servers</a> covers today's first step in more depth.</p>
+<p><b>Stuck or curious?</b> Ask me in Claude Code. I'm your teacher here, and “what does this line do?” is a good question.</p>
+</main><script src="../assets/quiz.js"></script></body></html>

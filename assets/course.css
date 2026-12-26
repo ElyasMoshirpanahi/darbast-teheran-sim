@@ -1,0 +1,11 @@
+:root{--ink:#22211e;--soft:#6a665d;--paper:#fffdf7;--line:#ded8c8;--taxi:#e2a600;--code:#f5f0e2;--ok:#2d7146;--no:#a33b2b}
+*{box-sizing:border-box}html{font-size:18px}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+main{max-width:43rem;margin:0 auto;padding:3rem 1.25rem 5rem}h1{font-size:2.1rem;line-height:1.15;margin:.2rem 0 1rem;font-weight:400}h2{font-size:1.35rem;font-weight:400;margin:2.8rem 0 .6rem;border-top:3px solid var(--taxi);padding-top:.7rem}
+a{color:#7a4d00}.lead{font-size:1.12rem;color:var(--soft)}nav{font-size:.85rem;color:var(--soft)}
+code,pre,kbd{font-family:Consolas,Menlo,monospace;font-size:.84em}code{background:var(--code);padding:.1em .3em;border-radius:3px}pre{background:var(--code);padding:.9rem 1rem;overflow-x:auto;border-radius:4px;line-height:1.5}pre code{padding:0;font-size:1em}kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:.05em .4em}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:.5rem .8rem .5rem 0;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:400}
+figure{margin:1.3rem 0}img{width:100%;height:auto;display:block;border-radius:4px}figcaption{font-size:.85rem;color:var(--soft);margin-top:.4rem}
+.reveal{margin:1rem 0}.reveal>summary{cursor:pointer;color:#7a4d00;padding:.6rem 0}
+.quiz fieldset{border:0;padding:0;margin:1.4rem 0}.quiz legend{padding:0;margin-bottom:.4rem}.quiz button{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;background:none;border:1px solid var(--line);border-radius:4px;padding:.55rem .8rem;margin:.4rem 0;cursor:pointer;color:inherit}.quiz button:hover{border-color:var(--taxi)}.quiz button.ok{border-color:var(--ok);color:var(--ok)}.quiz button.no{border-color:var(--no);color:var(--no)}.quiz output{display:block;font-size:.9rem;min-height:1.5em}
+:focus-visible{outline:2px solid var(--taxi);outline-offset:2px}
+@media print{html{font-size:12px}main{max-width:none;padding:0}nav{display:none}h2{break-after:avoid}pre,table,figure{break-inside:avoid}}
